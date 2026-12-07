@@ -1,6 +1,12 @@
 {
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/proxy?__p=/$1"
+    }
+  ],
   "functions": {
-    "api/[...path].js": {
+    "api/proxy.js": {
       "maxDuration": 30,
       "memory": 1024
     }
