@@ -1,0 +1,9 @@
+{
+  "name": "kinzal-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Мост к Cloudflare-воркеру Кинозала: workers.dev у провайдера закрыт, vercel.app открыт",
+  "engines": {
+    "node": "22.x"
+  }
+}
