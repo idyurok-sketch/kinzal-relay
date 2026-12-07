@@ -51,10 +51,18 @@ exports.handler = async function (event) {
   const target = UPSTREAM + path + search;
 
   if (search.indexOf("__debug=1") >= 0) {
+    const raw0 = event.body ? Buffer.from(event.body, event.isBase64Encoded ? "base64" : "utf-8") : Buffer.alloc(0);
     return {
       statusCode: 200,
       headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ path: path, search: search, target: target, rawUrl: raw }),
+      body: JSON.stringify({
+        path: path, search: search, target: target, rawUrl: raw,
+        isBase64Encoded: !!event.isBase64Encoded,
+        bodyLen: event.body ? event.body.length : 0,
+        bytes: raw0.length,
+        head: raw0.slice(0, 16).toString("hex"),
+        contentEncoding: event.headers["content-encoding"] || null,
+      }),
     };
   }
 
@@ -68,6 +76,15 @@ exports.handler = async function (event) {
   let body;
   if (event.body) {
     body = event.isBase64Encoded ? Buffer.from(event.body, "base64") : Buffer.from(event.body, "utf-8");
+  }
+
+  // Netlify распаковывает тело запроса сам, а заголовок content-encoding
+  // оставляет. Воркер видит «gzip» без gzip и падает с «Decompression failed» —
+  // именно так отваливался разговор с ИИ. Сверяем по сигнатуре: нет 1f 8b —
+  // значит тело уже распаковано, заголовок убираем.
+  if (body && body.length > 1 && !(body[0] === 0x1f && body[1] === 0x8b)) {
+    delete headers["content-encoding"];
+    delete headers["Content-Encoding"];
   }
 
   const ctrl = new AbortController();

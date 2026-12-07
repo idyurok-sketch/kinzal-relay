@@ -1,0 +1,1 @@
+{"functions":[{"bundler":"zisi","buildData":{"runtimeAPIVersion":1},"mainFile":"C:\\kinzal\\relay-vercel\\netlify\\functions\\proxy.js","name":"proxy","priority":10,"runtimeVersion":"nodejs22.x","path":"C:\\kinzal\\relay-vercel\\.netlify\\functions\\proxy.zip","runtime":"js"}],"system":{"arch":"x64","platform":"win32"},"timestamp":1796655022448,"version":1}
